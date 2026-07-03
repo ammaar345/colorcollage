@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColorCollage — Turn Photos into Palettes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='none' stroke='%232f3a42' stroke-width='8'/><circle cx='35' cy='40' r='10' fill='%232f3a42'/><circle cx='65' cy='40' r='10' fill='%236a7b8a'/><circle cx='50' cy='65' r='10' fill='%23e4e0da'/></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="logo">ColorCollage</h1>
+    <p class="tagline">Upload any image. Extract its soul.</p>
+  </header>
+
+  <main>
+    <!-- Upload Zone -->
+    <section id="upload-zone" class="upload-zone">
+      <input type="file" id="file-input" accept="image/*" hidden>
+      <div class="upload-content" id="upload-trigger">
+        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <p class="upload-text">Drop an image here, or <span class="upload-link">click to upload</span></p>
+        <p class="upload-hint">JPG, PNG, WebP — max 5MB</p>
+      </div>
+    </section>
+
+    <!-- App Area (hidden until upload) -->
+    <section id="app-area" class="app-area hidden">
+      <div class="panels">
+        <div class="image-panel">
+          <canvas id="image-canvas"></canvas>
+        </div>
+        <div class="palette-panel">
+          <div id="swatches-container" class="swatches-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Bar -->
+    <section id="action-bar" class="action-bar hidden">
+      <div class="action-group">
+        <button id="btn-extract" class="btn btn-secondary">Extract Again</button>
+        <div class="color-count-toggle">
+          <button class="btn-count active" data-count="5">5</button>
+          <button class="btn-count" data-count="8">8</button>
+          <button class="btn-count" data-count="12">12</button>
+        </div>
+      </div>
+      <div class="action-group">
+        <button id="btn-poster" class="btn btn-secondary">Preview Poster</button>
+        <button id="btn-download" class="btn btn-primary">Download Palette</button>
+      </div>
+    </section>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal hidden">
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close">&times;</button>
+        <h3>Download Palette</h3>
+        <div class="export-options">
+          <button class="btn btn-export" data-format="json">JSON</button>
+          <button class="btn btn-export" data-format="css">CSS Variables</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Poster Modal -->
+    <div id="poster-modal" class="modal hidden">
+      <div class="modal-content poster-modal-content">
+        <button class="modal-close" id="poster-modal-close">&times;</button>
+        <h3>Palette Poster</h3>
+        <canvas id="poster-canvas"></canvas>
+        <div class="poster-actions">
+          <a id="poster-download" class="btn btn-primary" download="colorcollage-poster.png">Download Poster</a>
+          <p class="poster-hint">Upload this image to <a href="https://www.printful.com" target="_blank">Printful</a> to order a framed print.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>ColorCollage &mdash; Built for creators.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
